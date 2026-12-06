@@ -91,6 +91,8 @@ the native iPad app requires an Apple toolchain on a supported macOS host. The
 tentative build host is a standard GitHub Actions macOS runner. Local Mac access
 or EC2 Mac hosting remains a fallback if development needs it. Runner/Xcode
 compatibility, signing, and device installation are early project milestones.
+Terry decided on 2026-12-06 to enroll in the paid Apple Developer Program, so
+that CI-signed builds can reach the iPad through TestFlight without a Mac.
 
 Work is tracked on the machine-local `MobileFlow` board of Terry's shared
 localswim v2 service (base URL in its service receipt, `http://127.0.0.1:8811` as
