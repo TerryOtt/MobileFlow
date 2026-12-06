@@ -65,6 +65,13 @@ one to the other.
   pwsh -NoProfile -File scripts/localswim.ps1 board get --view lanes 12fe6a1f-50be-44df-bd82-85ff21b301c6
   ```
 
+- **On an agentspace EC2 host, every localswim call MUST go through
+  `/usr/local/bin/localswim`.** That wrapper runs the CLI as Bot with the token
+  `agentspace.ps1` writes to `~/.config/localswim/bot.env`. The board is
+  forwarded from Terry's laptop only while he is connected over SSH. When the
+  wrapper reports the board unreachable, the agent MUST stop and report rather
+  than work without a card.
+
 - **A Claude session SHOULD arm `C:\Projects\claude-localswim-watcher` under the
   Monitor tool at its start**, so Terry's card changes arrive as notifications.
   The board is registered there as `mobileflow` (2026-11-26). Arm it with

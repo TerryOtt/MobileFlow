@@ -6,3 +6,6 @@ build/
 xcuserdata/
 target/
 MobileFlow.xcodeproj/
+
+# Claude Code session worktrees
+.claude/worktrees/
