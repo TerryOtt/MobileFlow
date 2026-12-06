@@ -221,13 +221,16 @@ The `testflight` environment already exists and admits `main` only.
 
 ### 7. Run the signed build and install it
 
-1. The architect merges PR #1 only after step 5 is done. That merge changes
-   `App/`, so it starts the first TestFlight upload by itself, on `main`.
-   After that, a later build can be started by hand: open
+1. Do this only after step 5. Open
    <https://github.com/TerryOtt/MobileFlow/actions/workflows/testflight.yml>,
    click **Run workflow**, keep the branch as `main`, and click **Run workflow**.
-2. Watch the run at
-   <https://github.com/TerryOtt/MobileFlow/actions/workflows/testflight.yml>.
+   This manual run is the first upload. PR #1 was merged on 2026-12-06 before
+   the secrets existed, so the run its merge started (run 47688031905) stopped
+   at the secrets check, as designed. Later pushes to `main` that change the
+   app start an upload by themselves.
+2. Watch the run on that same page. If it stops at "Check that the signing
+   secrets are set", the error names each missing secret or variable; fix it
+   in step 5 and run the workflow again.
 3. When the run is green, wait for App Store Connect to finish processing the
    build. Apple emails when it is ready, usually within half an hour.
 4. On the iPad, install **TestFlight** from the App Store and sign in with the
