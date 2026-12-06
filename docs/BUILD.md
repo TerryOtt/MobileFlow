@@ -26,6 +26,11 @@ Rules:
 - `ci.yml` MUST NOT read secrets, sign or upload. Fork pull requests run it, and
   GitHub withholds secrets (except `GITHUB_TOKEN`) from workflows that forks
   trigger.
+- An upload MUST be deliberate. `testflight.yml` starts on a push to `main`
+  only when the push changes `App/`, `AppTests/`, `project.yml`, `ci/`,
+  `scripts/ci/` or the workflow itself, and otherwise only by manual dispatch.
+  A doc-only push to `main` MUST NOT upload a build, so new paths that change
+  the shipped app MUST be added to that filter.
 - `testflight.yml` MUST NOT gain a `pull_request` or `pull_request_target`
   trigger. Its job also checks `github.ref == 'refs/heads/main'` and the
   repository name, so a dispatch on another branch, or a fork's copy of the
