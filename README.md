@@ -11,7 +11,11 @@ Status: planning. No app implementation exists yet.
   Smart Folio on 2026-11-26; Terry had both in hand on 2026-12-06, the iPad
   running iPadOS 27.2.1.
 - Element 5 Hub connecting two camera card readers and three external SSDs.
-- Two 10 Gbps USB SSDs and one Thunderbolt SSD.
+- Two 10 Gbps USB SSDs and one Thunderbolt SSD. These are PhotoTravelWorkflow's
+  three travel SSDs, which were formatted NTFS. Terry decided on 2026-12-06 that
+  MobileFlow's probes use these drives, reformatted to a file system iPadOS can
+  write. Which file system is still open; it decides whether PhotoTravelWorkflow
+  on Windows can keep using the drives.
 - The iPad and laptop are not photo backup destinations.
 
 ### Why the 11-inch iPad Pro M5
