@@ -19,6 +19,8 @@ Status: planning. No app implementation exists yet.
   the iPad is the backup offload platform if the laptop dies.
 - The iPad and laptop are not photo backup destinations.
 
+[docs/HARDWARE.md](docs/HARDWARE.md) lists the exact models and firmware.
+
 ### Why the 11-inch iPad Pro M5
 
 Terry confirmed the choice on 2026-11-26. Two constraints decide it:
