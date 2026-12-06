@@ -8,7 +8,8 @@ Status: planning. No app implementation exists yet.
 ## Target setup
 
 - 11-inch iPad Pro M5 running the app. Terry ordered a 1 TB unit and a black
-  Smart Folio on 2026-11-26; Terry had both in hand on 2026-12-06.
+  Smart Folio on 2026-11-26; Terry had both in hand on 2026-12-06, the iPad
+  running iPadOS 27.2.1.
 - Element 5 Hub connecting two camera card readers and three external SSDs.
 - Two 10 Gbps USB SSDs and one Thunderbolt SSD.
 - The iPad and laptop are not photo backup destinations.
