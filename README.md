@@ -8,7 +8,7 @@ Status: planning. No app implementation exists yet.
 ## Target setup
 
 - 11-inch iPad Pro M5 running the app. Terry ordered a 1 TB unit and a black
-  Smart Folio on 2026-11-26; both are due 2026-12-01.
+  Smart Folio on 2026-11-26; Terry had both in hand on 2026-12-06.
 - Element 5 Hub connecting two camera card readers and three external SSDs.
 - Two 10 Gbps USB SSDs and one Thunderbolt SSD.
 - The iPad and laptop are not photo backup destinations.
@@ -38,7 +38,7 @@ that it still fits is Terry's own: his current M2 Air, in its case, fits the
 sling. The Pro is thinner and narrower than the Air and about 2 mm longer, so
 length is the only dimension that grows. He chose Apple's Smart Folio, a
 low-profile cover and stand, as the Pro's case. Whether the Pro in its Folio
-fits is still to be confirmed when the hardware arrives. The iPad dimensions
+fits is still to be confirmed; the hardware is in hand. The iPad dimensions
 were recalled from Apple's published figures on 2026-11-26 and have not yet been
 checked against Apple's specification pages.
 
