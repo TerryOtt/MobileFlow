@@ -37,6 +37,11 @@ build-access card (#0002) validates runner/Xcode compatibility and the
 signing/device-install route. A local Mac or EC2 Mac is a fallback, not a
 required purchase. This choice does not settle the app's distribution method.
 
+`docs/BUILD.md` records the runner, Xcode and signing route (card #0002) and its
+two trust levels. `ci.yml` is the unsigned check and MUST NOT read secrets.
+`testflight.yml` is the signed build, and it MUST run only on `main`, with
+signing material only from the `testflight` environment's secrets.
+
 ## localswim board
 
 The authoritative project board is `MobileFlow` on Terry's shared localswim v2
