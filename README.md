@@ -93,12 +93,13 @@ the native iPad app requires an Apple toolchain on a supported macOS host. The
 tentative build host is a standard GitHub Actions macOS runner. Local Mac access
 or EC2 Mac hosting remains a fallback if development needs it. Runner/Xcode
 compatibility, signing, and device installation are early project milestones.
-Terry paid for an Apple Developer Program membership in the Apple Developer app
-on 2026-12-06, so that CI-signed builds can reach the iPad through TestFlight
-without a Mac. Apple's receipt gives a renewal on 2027-12-06 at $98.99 a year.
-His bank held the charge as possible fraud, and his developer account showed
-the enrollment as pending. He cleared the hold with the bank, and the purchase
-has to be run again. The membership is not yet active.
+Terry bought a one-year Apple Developer Program membership on 2026-12-06, so
+that CI-signed builds can reach the iPad through TestFlight without a Mac. His
+first attempt, a $98.99-a-year subscription in the Apple Developer app, was held
+by his bank as possible fraud. He cleared the hold and ran the purchase again,
+and Apple accepted it as a $99.00 one-year order the same day. Apple says
+activation can take up to 48 hours, and the developer account still showed the
+enrollment as pending on 2026-12-06.
 
 Work is tracked on the machine-local `MobileFlow` board of Terry's shared
 localswim v2 service (base URL in its service receipt, `http://127.0.0.1:8811` as
