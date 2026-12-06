@@ -92,7 +92,9 @@ Portable engine work can be developed and tested on Windows. Building and signin
 the native iPad app requires an Apple toolchain on a supported macOS host. The
 tentative build host is a standard GitHub Actions macOS runner. Local Mac access
 or EC2 Mac hosting remains a fallback if development needs it. Runner/Xcode
-compatibility, signing, and device installation are early project milestones.
+compatibility, signing, and device installation are early project milestones;
+[docs/BUILD.md](docs/BUILD.md) records the chosen runner, Xcode, signing route and
+install route, and the one-time Apple setup they need.
 Terry bought a one-year Apple Developer Program membership on 2026-12-06, so
 that CI-signed builds can reach the iPad through TestFlight without a Mac. His
 first attempt, a $98.99-a-year subscription in the Apple Developer app, was held

@@ -1,0 +1,50 @@
+# XcodeGen spec. CI generates MobileFlow.xcodeproj from this file; the
+# generated project is not committed. See docs/BUILD.md.
+name: MobileFlow
+options:
+  deploymentTarget:
+    iOS: "27.0"
+  xcodeVersion: "27.2"
+  createIntermediateGroups: true
+settings:
+  base:
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "6.0"
+    TARGETED_DEVICE_FAMILY: "2"
+targets:
+  MobileFlow:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    settings:
+      base:
+        PRODUCT_NAME: MobileFlow
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.terryott.mobileflow
+        INFOPLIST_FILE: App/Info.plist
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+  MobileFlowTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: AppTests
+    dependencies:
+      - target: MobileFlow
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.terryott.mobileflow.tests
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  MobileFlow:
+    build:
+      targets:
+        MobileFlow: all
+    test:
+      config: Debug
+      targets:
+        - MobileFlowTests
+    archive:
+      config: Release

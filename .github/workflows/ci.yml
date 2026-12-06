@@ -1,0 +1,69 @@
+# Unsigned build and test. Trust level: unsigned check. It runs on pushes to
+# main and on every pull request, including pull requests from forks, so it
+# MUST NOT read secrets, sign anything, or upload anything. See docs/BUILD.md.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  XCODE_APP: /Applications/Xcode_27.2.app
+  SIMULATOR: platform=iOS Simulator,name=iPad Pro 11-inch (M5),OS=27.2
+
+jobs:
+  build-and-test:
+    name: Unsigned build and test
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Select Xcode 27.2
+        run: |
+          sudo xcode-select --switch "$XCODE_APP"
+          xcodebuild -version
+          xcodebuild -showsdks | grep -i iphoneos
+          sw_vers
+
+      - name: Install XcodeGen
+        run: |
+          scripts/ci/install-xcodegen.sh "$RUNNER_TEMP/tools"
+          echo "$RUNNER_TEMP/tools/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: Generate the Xcode project
+        run: xcodegen generate --spec project.yml
+
+      - name: Test on the iPad Pro 11-inch (M5) simulator
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project MobileFlow.xcodeproj \
+            -scheme MobileFlow \
+            -destination "$SIMULATOR" \
+            -resultBundlePath "$RUNNER_TEMP/Tests.xcresult" \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify
+
+      - name: Build for iPadOS devices without signing
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project MobileFlow.xcodeproj \
+            -scheme MobileFlow \
+            -configuration Release \
+            -destination generic/platform=iOS \
+            CODE_SIGNING_ALLOWED=NO \
+            | xcbeautify
