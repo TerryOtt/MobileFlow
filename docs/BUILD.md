@@ -127,7 +127,7 @@ Risks still open:
 
 | What | Who | Why |
 | --- | --- | --- |
-| Paid Apple Developer Program membership | Terry. He paid on 2026-12-06, but his bank held the charge as possible fraud. As of 2026-12-06 the account showed "Pending" and the purchase was being run again. Not active yet | TestFlight and distribution signing |
+| Paid Apple Developer Program membership | Terry. A one-year order for $99.00 was accepted on 2026-12-06, after his bank held the first charge as possible fraud. Pending activation by Apple as of 2026-12-06 | TestFlight and distribution signing |
 | Explicit App ID `io.github.terryott.mobileflow` | Terry registers it | The app's permanent identity. The placeholder and the real app share it |
 | App Store Connect app record | Terry creates it | Uploads need a record to land in |
 | Team API key, Admin role | Terry generates it | Cloud signing and upload from CI |
