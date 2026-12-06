@@ -14,8 +14,9 @@ Status: planning. No app implementation exists yet.
 - Two 10 Gbps USB SSDs and one Thunderbolt SSD. These are PhotoTravelWorkflow's
   three travel SSDs, which were formatted NTFS. Terry decided on 2026-12-06 that
   MobileFlow's probes use these drives, reformatted to a file system iPadOS can
-  write. Which file system is still open; it decides whether PhotoTravelWorkflow
-  on Windows can keep using the drives.
+  write, and chose exFAT the same day. The reason is the drives MUST stay usable
+  by both: PhotoTravelWorkflow on Terry's XPS 15 remains the primary offload, and
+  the iPad is the backup offload platform if the laptop dies.
 - The iPad and laptop are not photo backup destinations.
 
 ### Why the 11-inch iPad Pro M5
