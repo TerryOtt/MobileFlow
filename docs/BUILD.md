@@ -125,7 +125,21 @@ Risks still open:
 | Team API key, Admin role | Terry generates it | Cloud signing and upload from CI |
 | Team ID | Terry reads it | Goes in the `APPLE_TEAM_ID` variable. It is not a secret |
 
-The bundle ID is proposed, not final, until the architect approves it.
+### Bundle ID: Terry's decision, 2026-12-06
+
+Terry approved `io.github.terryott.mobileflow` on 2026-12-06. He owns no domain
+for this project and chose the GitHub namespace ("No, use GitHub one"). The
+placeholder and the real app share this ID, so there is one App Store Connect
+record and one TestFlight history. The test bundle,
+`io.github.terryott.mobileflow.tests`, is never signed and MUST NOT be
+registered.
+
+A bundle ID is permanent once registered: it can't be renamed or moved to
+another app, and the app record built on it can't be fully deleted. The ID in
+`project.yml` MUST NOT change after registration.
+
+The app *name* is the one that has to be unique across the App Store, not the
+bundle ID. `MobileFlow` may already be taken; step 2 below covers that.
 
 ## Terry's one-time setup
 
@@ -147,8 +161,10 @@ fixed.
 
 1. Go to <https://appstoreconnect.apple.com>, then **Apps**.
 2. Click **+**, then **New App**.
-3. Platforms: **iOS**. Name: `MobileFlow`. If it's taken, use something like
-   `MobileFlow Offload`; the name can change later.
+3. Platforms: **iOS**. Name: `MobileFlow`. App names are unique across the
+   whole App Store, so it may be taken. If App Store Connect says so, use
+   something like `MobileFlow Offload`; the name of an unreleased app can be
+   changed later, the bundle ID can't.
 4. Primary language: **English (U.S.)**. Bundle ID: pick
    `io.github.terryott.mobileflow` from the list. SKU: `mobileflow`.
 5. User access: **Full Access**. Click **Create**.
