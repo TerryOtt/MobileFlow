@@ -1,10 +1,11 @@
-# Unsigned build and test. Trust level: unsigned check. It runs on every push
-# and pull request, including pull requests from forks, so it MUST NOT read
-# secrets, sign anything, or upload anything. See docs/BUILD.md.
+# Unsigned build and test. Trust level: unsigned check. It runs on pushes to
+# main and on every pull request, including pull requests from forks, so it
+# MUST NOT read secrets, sign anything, or upload anything. See docs/BUILD.md.
 name: CI
 
 on:
   push:
+    branches: [main]
   pull_request:
   workflow_dispatch:
 

@@ -16,7 +16,7 @@ prove the route from this public repository to the iPad.
 | | Unsigned check | Signed build |
 | --- | --- | --- |
 | Workflow | `.github/workflows/ci.yml` | `.github/workflows/testflight.yml` |
-| Runs on | Every push, every pull request (forks included), manual dispatch | Push to `main` that touches the app, or manual dispatch on `main` |
+| Runs on | Push to `main`, every pull request (forks included), manual dispatch | Push to `main` that touches the app, or manual dispatch on `main` |
 | Secrets | None | `testflight` environment only |
 | Produces | Test results and a compile for iPadOS devices; nothing leaves the runner | A cloud-signed build uploaded to TestFlight |
 | What a pass means | The code compiles with Xcode 27.2 and its tests pass on the iPad Pro 11-inch (M5) simulator | The build is signed by Terry's team and on its way to his iPad |
@@ -109,17 +109,25 @@ Risks still open:
   signing permission error. The key therefore uses **Admin**, the least
   documented role that works. If Apple documents a narrower role later, the key
   SHOULD be replaced with one.
-- **Fallback.** If cloud signing fails for a reason Apple support can't fix,
-  the fallback is manual signing. The Apple Distribution certificate's key pair
-  would be generated with OpenSSL on Windows, exported as a `.p12`, and stored
-  with an App Store profile as `testflight` environment secrets. A Mac (local or
-  EC2) remains the last fallback, as `AGENTS.md` says.
+- **Fallbacks, in order.** Only the first upload proves that a
+  `CODE_SIGNING_ALLOWED=NO` archive can be cloud-signed at export. If it can't:
+  1. Archive with automatic signing: `xcodebuild archive` with
+     `-allowProvisioningUpdates` and the same three authentication-key flags,
+     then export as now. This SHOULD be tried first. It signs the archive with
+     an Apple Development identity, which Xcode normally provisions only for a
+     team with at least one registered device. If it fails for that reason,
+     registering the iPad's UDID is a step for Terry before this fallback can
+     work.
+  2. Manual signing. The Apple Distribution certificate's key pair would be
+     generated with OpenSSL on Windows, exported as a `.p12`, and stored with
+     an App Store profile as `testflight` environment secrets.
+  3. A Mac, local or EC2, as `AGENTS.md` says.
 
 ## Apple account access
 
 | What | Who | Why |
 | --- | --- | --- |
-| Paid Apple Developer Program membership | Terry, enrolled 2026-12-06 | TestFlight and distribution signing |
+| Paid Apple Developer Program membership | Terry. He paid on 2026-12-06, but his bank held the charge as possible fraud. As of 2026-12-06 the account showed "Pending" and the purchase was being run again. Not active yet | TestFlight and distribution signing |
 | Explicit App ID `io.github.terryott.mobileflow` | Terry registers it | The app's permanent identity. The placeholder and the real app share it |
 | App Store Connect app record | Terry creates it | Uploads need a record to land in |
 | Team API key, Admin role | Terry generates it | Cloud signing and upload from CI |
@@ -213,9 +221,13 @@ The `testflight` environment already exists and admits `main` only.
 
 ### 7. Run the signed build and install it
 
-1. Open <https://github.com/TerryOtt/MobileFlow/actions/workflows/testflight.yml>.
-2. Click **Run workflow**, keep the branch as `main`, and click **Run workflow**.
-   A push to `main` that changes the app also starts it.
+1. The architect merges PR #1 only after step 5 is done. That merge changes
+   `App/`, so it starts the first TestFlight upload by itself, on `main`.
+   After that, a later build can be started by hand: open
+   <https://github.com/TerryOtt/MobileFlow/actions/workflows/testflight.yml>,
+   click **Run workflow**, keep the branch as `main`, and click **Run workflow**.
+2. Watch the run at
+   <https://github.com/TerryOtt/MobileFlow/actions/workflows/testflight.yml>.
 3. When the run is green, wait for App Store Connect to finish processing the
    build. Apple emails when it is ready, usually within half an hour.
 4. On the iPad, install **TestFlight** from the App Store and sign in with the
