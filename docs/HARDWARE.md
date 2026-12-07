@@ -120,34 +120,51 @@ NOT be recorded here.
 
 | Device | Label (exFAT) | File system | Free space | Alone: seen | Alone: write/delete | Hub: seen | Hub port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | Yes | Pass | — | — |
-| SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | — | — | — | — |
-| WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | — | — | — | — |
-| Angelbird CFexpress reader | n/a | — | n/a | — | n/a | — | — |
-| UGreen SD reader | n/a | — | n/a | — | n/a | — | — |
+| OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | Yes | Pass | Yes | Not mapped |
+| SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | Not mapped |
+| WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | Not mapped |
+| Angelbird CFexpress reader, Lexar CFexpress card | `EOS_DIGITAL` (camera format) | exFAT | 494,941,503,488 bytes (460 GB) | Not tried | n/a | Yes | Not mapped |
+| UGreen SD reader, Lexar SD card | `EOS_DIGITAL` (camera format) | exFAT | 494,986,985,472 bytes (460 GB) | Not tried | n/a | Yes | Not mapped |
 
-Hub power adapter: —. Eject and reinsert: —.
+Free space for the SSDs is as Windows reported it straight after the format.
+Each test card holds about 16 GB of CR3 and XMP files copied from one day's
+folder on the NAS, so neither holds the only copy of anything. The hub ran
+from CalDigit's own power supply, and the iPad charged through it while all
+five devices were attached. Which device sat on which hub port was not
+recorded; card #0011 SHOULD map it when it measures bandwidth. Eject and
+reinsert: —.
 
 ### Findings on the iPad
 
 Observed by Terry on iPadOS 27.2.1, 2026-12-07.
 
-- **The Thunderbolt NVMe enclosure appears in Files.** `OWC`, plugged straight
-  into the iPad, showed under Locations, and Files created a folder, pasted a
-  file into it and deleted both. Get Info reported the format as ExFAT. This
-  retires the risk that iPadOS hides a PCIe-tunneled SSD, for one drive
-  attached alone; the five-device check through the hub is still open.
+- **All five devices appear in Files together through the hub.** `OWC`,
+  `SanDisk`, `MyPassport` and both cards (each `EOS_DIGITAL`) were listed
+  under Locations at once, with the Element 5 Hub on its own power supply.
+- **The Thunderbolt NVMe devices appear in Files.** `OWC` (the OWC enclosure)
+  and the CFexpress card in the Angelbird reader both showed, although Windows
+  lists the CFexpress reader as a local NVMe disk rather than a USB drive.
+  This retires the risk that iPadOS hides a PCIe-tunneled device.
+- **Each SSD attached alone appears in Files.** `OWC` also passed the write
+  test alone: Files created a folder, pasted a file into it and deleted both.
+  Get Info reported ExFAT for all three.
 - **Files has no Eject for an external drive.** Its menu offers Open in New
   Window, Rename, Erase and Get Info. The user unplugs the drive when it is
   idle, so card #0007 MUST NOT rely on an eject to flush the drive's cache:
   the app has to make its writes durable itself before it says a drive is safe
   to unplug.
-- **Something wrote about 70 MB to `OWC` on the iPad.** Windows reported 6 MiB
-  used after the format; after the iPad's write test, with the test folder
-  deleted, Get Info reported 76,546,048 bytes used. The likely cause is
-  metadata Apple systems leave on external volumes (for example `.Spotlight-V100`,
-  `.fseventsd`, `.Trashes`); a hidden-files listing from Windows is still to
-  be taken. If confirmed, PhotoTravelWorkflow and MobileFlow MUST treat those
-  entries as expected rather than as unknown files on a destination.
+- **The two cards are indistinguishable by name.** The camera labels every card
+  it formats `EOS_DIGITAL`, so Files lists two identical entries. Cards #0010
+  and #0020 MUST NOT identify a card or tell the CF card from the SD card by
+  its label.
+- **iPadOS writes the same hidden items to every exFAT drive it mounts.** After
+  the iPad, Get Info reported exactly 76,546,048 bytes used on all three SSDs,
+  which is 73 clusters of 1 MiB; Windows counted 6 straight after the format.
+  So the iPad added about 67 small files or folders, each taking a whole
+  cluster. The likely source is metadata Apple systems leave on external
+  volumes (for example `.Spotlight-V100`, `.fseventsd`, `.Trashes`); a
+  hidden-files listing from Windows is still to be taken. If confirmed,
+  PhotoTravelWorkflow and MobileFlow MUST treat those entries as expected
+  rather than as unknown files on a destination.
 - Get Info shows the volume's created and modified dates as the Unix epoch,
   because exFAT stores no volume creation date.
