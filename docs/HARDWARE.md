@@ -134,7 +134,13 @@ five devices were attached. The iPad, `OWC` and the Angelbird reader were on
 40 Gbps Thunderbolt links; `SanDisk`, `MyPassport` and the UGreen reader were
 on the hub's 10 Gbps USB ports. The SanDisk is a USB 3.2 Gen 2x2 (20 Gbps)
 drive, so on a 10 Gbps port it runs at half its rated link speed; card #0009
-SHOULD measure it there. Eject and reinsert: —.
+SHOULD measure it there.
+
+Card reinsert, with everything else attached through the hub: pulling the SD
+card from the UGreen reader, or the CF card from the Angelbird reader, removed
+one `EOS_DIGITAL` from Files, and pushing it back in brought it back, with the
+reader's cable left in place. Unlike on Windows, the UGreen reader did not
+drop off after a card was removed.
 
 ### Findings on the iPad
 
