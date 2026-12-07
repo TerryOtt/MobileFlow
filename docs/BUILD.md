@@ -16,9 +16,11 @@ showed, and nothing more.
 
 RFC 2119 keywords in the rules sections, and the capitals are load-bearing.
 
-The app in this repository is a placeholder. It shows "Hello from MobileFlow"
-and its version and build number, and it does no photo work. Its only job is to
-prove the route from this public repository to the iPad.
+The route was proven with a placeholder app that showed "Hello from
+MobileFlow" and its version and build number. Card #0005 replaced it with the
+storage probe (`docs/PROBES.md`), which copies fixture files between two picked
+folders. Neither is the offload engine. The probe needs no entitlement: it
+reaches folders through the system picker's security-scoped URLs.
 
 ## Two trust levels
 
@@ -251,9 +253,10 @@ The `testflight` environment already exists and admits `main` only.
    laptop and enter the code it shows under **Redeem** in TestFlight. Until the
    invitation is accepted, TestFlight shows only **Redeem**.
 6. In TestFlight, tap **MobileFlow Offload**, then **Install**, then **Open**.
-7. The screen MUST read "Hello from MobileFlow" and show a build number that
-   matches the workflow run, for example `Version 0.1.0 (build 7.1)`. Tell the
-   dev lead the build number you see.
+7. The screen MUST show a build number that matches the workflow run, for
+   example `Version 0.1.0 (build 7.1)`. Tell the dev lead the build number you
+   see. (The first build read "Hello from MobileFlow"; builds from card #0005
+   on open the storage probe, titled "MobileFlow probe".)
 
 ## Install route
 
