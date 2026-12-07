@@ -1,9 +1,18 @@
 # Builds, signing and iPad installation
 
-Status: card #0002, in progress. The route below is chosen and written down. It
-is not yet proven end to end: the first signed upload and the install on
-Terry's iPad are still to happen. This file MUST be updated with that evidence
-when it exists.
+Status: card #0002. The route below was proven end to end on 2026-12-06: CI
+cloud-signed and uploaded build 0.1.0 (2.1), and Terry installed it from
+TestFlight on the iPad and saw it launch. "Proven" below covers what that run
+showed, and nothing more.
+
+## Evidence, 2026-12-06
+
+| Check | Result |
+| --- | --- |
+| Unsigned check | `ci.yml` passed on the `xcode-27` image 20261123.0387.2 (macOS 27.0.1), Xcode 27.2 (27B52): tests on the iPad Pro 11-inch (M5) simulator, iOS 27.2, and a Release build for `generic/platform=iOS` ([run 47683598786](https://github.com/TerryOtt/MobileFlow/actions/runs/47683598786)) |
+| Signed build | `testflight.yml`, dispatched by Terry on `main` at 70c16d5, passed every step. An unsigned archive was cloud-signed at export; `xcodebuild` logged "Upload succeeded" and "Export Succeeded" for build 0.1.0 (2.1) at 7:39pm EST ([run 47723088147](https://github.com/TerryOtt/MobileFlow/actions/runs/47723088147)) |
+| App Store Connect | Build 0.1.0 (2.1) reached the internal group `Terry` as "Testing, expires in 90 days", with no "Missing Compliance" stop |
+| iPad | Terry accepted the TestFlight invitation, installed the build on the 11-inch iPad Pro M5 (iPadOS 27.2.1), and the app launched showing "Hello from MobileFlow" |
 
 RFC 2119 keywords in the rules sections, and the capitals are load-bearing.
 
@@ -99,7 +108,8 @@ upload will confirm this.
 
 Risks still open:
 
-- **Unsigned archive, signed at export.** The archive carries no entitlements
+- **Unsigned archive, signed at export.** Proven for the placeholder by run
+  47723088147: it needed no Mac and no registered device. The archive carries no entitlements
   of its own. The placeholder needs none. Before the real app adds a capability
   (an app group, iCloud, background modes), the signed build MUST be checked for
   that entitlement.
@@ -109,8 +119,9 @@ Risks still open:
   signing permission error. The key therefore uses **Admin**, the least
   documented role that works. If Apple documents a narrower role later, the key
   SHOULD be replaced with one.
-- **Fallbacks, in order.** Only the first upload proves that a
-  `CODE_SIGNING_ALLOWED=NO` archive can be cloud-signed at export. If it can't:
+- **Fallbacks, in order.** None was needed for the first upload. If a later
+  change stops a `CODE_SIGNING_ALLOWED=NO` archive from being cloud-signed at
+  export:
   1. Archive with automatic signing: `xcodebuild archive` with
      `-allowProvisioningUpdates` and the same three authentication-key flags,
      then export as now. This SHOULD be tried first. It signs the archive with
@@ -129,7 +140,7 @@ Risks still open:
 | --- | --- | --- |
 | Paid Apple Developer Program membership | Terry. A one-year order for $99.00 was accepted on 2026-12-06, after his bank held the first charge as possible fraud. Apple activated it on the evening of 2026-12-06; App Store Connect and Certificates, IDs & Profiles showed at 7:11pm EST | TestFlight and distribution signing |
 | Explicit App ID `io.github.terryott.mobileflow` | Terry registers it | The app's permanent identity. The placeholder and the real app share it |
-| App Store Connect app record | Terry creates it | Uploads need a record to land in |
+| App Store Connect app record | Terry created it on 2026-12-06 as `MobileFlow Offload`, because `MobileFlow` was taken. The name can change before release; the on-device name stays `MobileFlow` (`CFBundleDisplayName`) | Uploads need a record to land in |
 | Team API key, Admin role | Terry generates it | Cloud signing and upload from CI |
 | Team ID | Terry reads it | Goes in the `APPLE_TEAM_ID` variable. It is not a secret |
 
@@ -235,8 +246,12 @@ The `testflight` environment already exists and admits `main` only.
    build. Apple emails when it is ready, usually within half an hour.
 4. On the iPad, install **TestFlight** from the App Store and sign in with the
    same Apple Account.
-5. In TestFlight, tap **MobileFlow**, then **Install**, then **Open**.
-6. The screen MUST read "Hello from MobileFlow" and show a build number that
+5. Accept the invitation. Either open Apple's "invited you to test" email on
+   the iPad and tap **View in TestFlight**, or open that email's link on the
+   laptop and enter the code it shows under **Redeem** in TestFlight. Until the
+   invitation is accepted, TestFlight shows only **Redeem**.
+6. In TestFlight, tap **MobileFlow Offload**, then **Install**, then **Open**.
+7. The screen MUST read "Hello from MobileFlow" and show a build number that
    matches the workflow run, for example `Version 0.1.0 (build 7.1)`. Tell the
    dev lead the build number you see.
 
