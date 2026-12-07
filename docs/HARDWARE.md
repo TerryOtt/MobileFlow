@@ -1,6 +1,6 @@
 # Hardware inventory
 
-Status: input to card #0003. On 2026-12-06 the PhotoTravelWorkflow architect
+Status: card #0003's evidence, recorded 2026-12-07. On 2026-12-06 the PhotoTravelWorkflow architect
 reported the rig as it is configured for that project on Windows. Unless a
 section says otherwise, the facts were read on 2026-12-02. None of it has been
 checked from the iPad yet. Serial numbers are left out of this public repository
@@ -121,8 +121,8 @@ NOT be recorded here.
 | Device | Label (exFAT) | File system | Free space | Alone: seen | Alone: write/delete | Hub: seen | Hub port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | Yes | Pass | Yes | Thunderbolt, 40 Gbps |
-| SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | USB, 10 Gbps |
-| WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | USB, 10 Gbps |
+| SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Pass | Yes | USB, 10 Gbps |
+| WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Pass | Yes | USB, 10 Gbps |
 | Angelbird CFexpress reader, Lexar CFexpress card | `EOS_DIGITAL` (camera format) | exFAT | 494,941,503,488 bytes (460 GB) | Not tried | n/a | Yes | Thunderbolt, 40 Gbps |
 | UGreen SD reader, Lexar SD card | `EOS_DIGITAL` (camera format) | exFAT | 494,986,985,472 bytes (460 GB) | Not tried | n/a | Yes | USB, 10 Gbps |
 
@@ -153,9 +153,9 @@ Observed by Terry on iPadOS 27.2.1, 2026-12-07.
   and the CFexpress card in the Angelbird reader both showed, although Windows
   lists the CFexpress reader as a local NVMe disk rather than a USB drive.
   This retires the risk that iPadOS hides a PCIe-tunneled device.
-- **Each SSD attached alone appears in Files.** `OWC` also passed the write
-  test alone: Files created a folder, pasted a file into it and deleted both.
-  Get Info reported ExFAT for all three.
+- **Each SSD attached alone appears in Files and is writable.** On all three,
+  Files created a folder, pasted a file into it, deleted the file and deleted
+  the folder. Get Info reported ExFAT for all three.
 - **Files has no Eject for an external drive.** Its menu offers Open in New
   Window, Rename, Erase and Get Info. The user unplugs the drive when it is
   idle, so card #0007 MUST NOT rely on an eject to flush the drive's cache:
