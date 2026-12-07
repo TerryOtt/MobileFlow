@@ -79,13 +79,18 @@ small file such as an XMP sidecar, which is small beside a 4 TB drive.
 - MobileFlow probes MUST use disposable test data, never the only copy of a
   photograph.
 
-## Still to establish from the iPad (card #0003)
+## Still to establish
 
-- Whether all five devices appear in Files together through the hub, including
-  the Thunderbolt CFexpress readers and the OWC enclosure, which present as
-  NVMe.
-- Whether iPadOS 27.2.1 can create, write and delete files on each exFAT drive.
-- How the hub shares bandwidth and power when the iPad is the host.
+Card #0003 answered whether all five devices appear in Files together and
+whether iPadOS can write to each exFAT drive (Findings on the iPad). These
+remain open:
+
+- How the hub shares bandwidth when the iPad is the host (card #0009 and
+  #0011).
+- Which hidden items iPadOS writes to each drive: a `dir /a` listing from
+  Windows the next time a drive is attached there.
+- Whether Files shows a card's camera layout (`DCIM/100CANON`), and the
+  ProGrade CF reader, once the R5 is available.
 
 ## Checks for card #0003
 
