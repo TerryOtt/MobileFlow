@@ -120,19 +120,21 @@ NOT be recorded here.
 
 | Device | Label (exFAT) | File system | Free space | Alone: seen | Alone: write/delete | Hub: seen | Hub port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | Yes | Pass | Yes | Not mapped |
-| SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | Not mapped |
-| WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | Not mapped |
-| Angelbird CFexpress reader, Lexar CFexpress card | `EOS_DIGITAL` (camera format) | exFAT | 494,941,503,488 bytes (460 GB) | Not tried | n/a | Yes | Not mapped |
-| UGreen SD reader, Lexar SD card | `EOS_DIGITAL` (camera format) | exFAT | 494,986,985,472 bytes (460 GB) | Not tried | n/a | Yes | Not mapped |
+| OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | Yes | Pass | Yes | Thunderbolt, 40 Gbps |
+| SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | USB, 10 Gbps |
+| WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | Yes | Not confirmed | Yes | USB, 10 Gbps |
+| Angelbird CFexpress reader, Lexar CFexpress card | `EOS_DIGITAL` (camera format) | exFAT | 494,941,503,488 bytes (460 GB) | Not tried | n/a | Yes | Thunderbolt, 40 Gbps |
+| UGreen SD reader, Lexar SD card | `EOS_DIGITAL` (camera format) | exFAT | 494,986,985,472 bytes (460 GB) | Not tried | n/a | Yes | USB, 10 Gbps |
 
 Free space for the SSDs is as Windows reported it straight after the format.
 Each test card holds about 16 GB of CR3 and XMP files copied from one day's
 folder on the NAS, so neither holds the only copy of anything. The hub ran
 from CalDigit's own power supply, and the iPad charged through it while all
-five devices were attached. Which device sat on which hub port was not
-recorded; card #0011 SHOULD map it when it measures bandwidth. Eject and
-reinsert: —.
+five devices were attached. The iPad, `OWC` and the Angelbird reader were on
+40 Gbps Thunderbolt links; `SanDisk`, `MyPassport` and the UGreen reader were
+on the hub's 10 Gbps USB ports. The SanDisk is a USB 3.2 Gen 2x2 (20 Gbps)
+drive, so on a 10 Gbps port it runs at half its rated link speed; card #0009
+SHOULD measure it there. Eject and reinsert: —.
 
 ### Findings on the iPad
 
