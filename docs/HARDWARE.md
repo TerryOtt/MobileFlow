@@ -89,8 +89,10 @@ remain open:
   #0011).
 - Which hidden items iPadOS writes to each drive: a `dir /a` listing from
   Windows the next time a drive is attached there.
-- Whether Files shows a card's camera layout (`DCIM/100CANON`), and the
-  ProGrade CF reader, once the R5 is available.
+- Whether Files shows a card's camera layout (`DCIM/100CANON`), once the R5
+  is available.
+- Whether the backup readers (ProGrade CFexpress, SanDisk and Lexar SD) appear
+  in Files; only the primary readers were tried.
 
 ## Checks for card #0003
 
