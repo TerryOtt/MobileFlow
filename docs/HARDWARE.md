@@ -1,10 +1,10 @@
 # Hardware inventory
 
-Status: card #0003's evidence, recorded 2026-12-07. On 2026-12-06 the PhotoTravelWorkflow architect
-reported the rig as it is configured for that project on Windows. Unless a
-section says otherwise, the facts were read on 2026-12-02. None of it has been
-checked from the iPad yet. Serial numbers are left out of this public repository
-on purpose.
+Status: card #0003's evidence. On 2026-12-06 the PhotoTravelWorkflow
+architect reported the rig as it is configured for that project on Windows;
+unless a section says otherwise, those facts were read on 2026-12-02. Terry
+reformatted the SSDs and ran the iPad checks on 2026-12-07 (Checks for card
+#0003). Serial numbers are left out of this public repository on purpose.
 
 RFC 2119 keywords in the rules and checks sections, and the capitals are
 load-bearing.
