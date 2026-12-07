@@ -26,7 +26,11 @@ load-bearing.
 
 Each is 3726 GiB (4 TB). All three were NTFS after a quick format on 2026-12-02.
 On 2026-12-06 Terry decided to reformat them as exFAT, so that both
-PhotoTravelWorkflow and MobileFlow can use them (README).
+PhotoTravelWorkflow and MobileFlow can use them (README). Terry reformatted
+them on the XPS 15 on 2026-12-07, one at a time: exFAT, quick format, the
+Windows default allocation unit, which is 1 MiB on these drives. `chkdsk`
+found no problems on any of them. The 1 MiB cluster costs up to 1 MiB per
+small file such as an XMP sidecar, which is small beside a 4 TB drive.
 
 | Drive | Link | Label | Firmware |
 | --- | --- | --- | --- |
@@ -112,9 +116,9 @@ NOT be recorded here.
 
 | Device | Label (exFAT) | File system | Free space | Alone: seen | Alone: write/delete | Hub: seen | Hub port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OWC Express 1M2 + SN850X | `OWC` | — | — | — | — | — | — |
-| SanDisk Extreme Pro V2 4 TB | `SanDisk` | — | — | — | — | — | — |
-| WD My Passport SSD 4 TB | `MyPassport` | — | — | — | — | — | — |
+| OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | — | — | — | — |
+| SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | — | — | — | — |
+| WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | — | — | — | — |
 | Angelbird CFexpress reader | n/a | — | n/a | — | n/a | — | — |
 | UGreen SD reader | n/a | — | n/a | — | n/a | — | — |
 
