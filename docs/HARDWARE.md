@@ -70,8 +70,12 @@ small file such as an XMP sidecar, which is small beside a 4 TB drive.
   name for people; it is not proof of which physical drive is attached. Terry
   chose `OWC`, `SanDisk` and `MyPassport` on 2026-12-06 (Results table).
 - PhotoTravelWorkflow SHOULD run a dry run against the reformatted drives before
-  the next trip. Its preflight reports a changed volume GUID, and the config then
-  needs one edit per drive.
+  the next trip. PhotoTravelWorkflow finds each destination by disk serial,
+  with the volume GUID as a local index, and never reads the Windows volume
+  label, so the new labels change nothing for it. The quick format kept the
+  `MyPassport` drive's volume GUID, so it needed no config edit (checked by
+  the PhotoTravelWorkflow architect on 2026-12-07, its commit 1101c1c). `OWC`
+  and `SanDisk` are still to be read back there.
 - MobileFlow probes MUST use disposable test data, never the only copy of a
   photograph.
 
