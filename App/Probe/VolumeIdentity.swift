@@ -55,8 +55,8 @@ struct VolumeIdentity: Codable, Sendable, Equatable {
             identity.volumeIdentifier = v.volumeIdentifier.map { String(describing: $0) }
             identity.formatDescription = v.volumeLocalizedFormatDescription
             identity.typeName = v.volumeTypeName
-            identity.totalCapacity = v.volumeTotalCapacity.map(Int64.init)
-            identity.availableCapacity = v.volumeAvailableCapacity.map(Int64.init)
+            identity.totalCapacity = v.volumeTotalCapacity.map { Int64($0) }
+            identity.availableCapacity = v.volumeAvailableCapacity.map { Int64($0) }
             identity.availableCapacityForImportantUsage = v.volumeAvailableCapacityForImportantUsage
             identity.isRemovable = v.volumeIsRemovable
             identity.isEjectable = v.volumeIsEjectable
@@ -90,7 +90,7 @@ struct VolumeIdentity: Codable, Sendable, Equatable {
         var fresh = url
         fresh.removeAllCachedResourceValues()
         return (try? fresh.resourceValues(forKeys: [.volumeAvailableCapacityKey]))?
-            .volumeAvailableCapacity.map(Int64.init)
+            .volumeAvailableCapacity.map { Int64($0) }
     }
 
     enum SameVolume: Equatable {
