@@ -1,5 +1,6 @@
-// Placeholder app for card #0002. It proves the route from this repository to
-// the iPad (CI build, signing, TestFlight) and does no photo work.
+// The storage probe for card #0005. It is a disposable proof of concept: it
+// copies fixture files from one picked folder to another and records how long
+// each step takes. It is not the offload engine.
 
 import SwiftUI
 
