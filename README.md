@@ -101,7 +101,9 @@ first attempt, a $98.99-a-year subscription in the Apple Developer app, was held
 by his bank as possible fraud. He cleared the hold and ran the purchase again,
 and Apple accepted it as a $99.00 one-year order the same day. Apple says
 activation can take up to 48 hours, and the developer account still showed the
-enrollment as pending on 2026-12-06.
+enrollment as pending earlier on 2026-12-06. By that evening the account page
+showed App Store Connect and Certificates, IDs & Profiles, so the membership was
+active.
 
 Work is tracked on the machine-local `MobileFlow` board of Terry's shared
 localswim v2 service (base URL in its service receipt, `http://127.0.0.1:8811` as
