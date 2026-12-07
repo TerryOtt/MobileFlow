@@ -120,10 +120,34 @@ NOT be recorded here.
 
 | Device | Label (exFAT) | File system | Free space | Alone: seen | Alone: write/delete | Hub: seen | Hub port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | — | — | — | — |
+| OWC Express 1M2 + SN850X | `OWC` | exFAT, 1 MiB clusters | 4,000,745,259,008 bytes (3.63 TB) | Yes | Pass | — | — |
 | SanDisk Extreme Pro V2 4 TB | `SanDisk` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | — | — | — | — |
 | WD My Passport SSD 4 TB | `MyPassport` | exFAT, 1 MiB clusters | 4,000,727,433,216 bytes (3.63 TB) | — | — | — | — |
 | Angelbird CFexpress reader | n/a | — | n/a | — | n/a | — | — |
 | UGreen SD reader | n/a | — | n/a | — | n/a | — | — |
 
 Hub power adapter: —. Eject and reinsert: —.
+
+### Findings on the iPad
+
+Observed by Terry on iPadOS 27.2.1, 2026-12-07.
+
+- **The Thunderbolt NVMe enclosure appears in Files.** `OWC`, plugged straight
+  into the iPad, showed under Locations, and Files created a folder, pasted a
+  file into it and deleted both. Get Info reported the format as ExFAT. This
+  retires the risk that iPadOS hides a PCIe-tunneled SSD, for one drive
+  attached alone; the five-device check through the hub is still open.
+- **Files has no Eject for an external drive.** Its menu offers Open in New
+  Window, Rename, Erase and Get Info. The user unplugs the drive when it is
+  idle, so card #0007 MUST NOT rely on an eject to flush the drive's cache:
+  the app has to make its writes durable itself before it says a drive is safe
+  to unplug.
+- **Something wrote about 70 MB to `OWC` on the iPad.** Windows reported 6 MiB
+  used after the format; after the iPad's write test, with the test folder
+  deleted, Get Info reported 76,546,048 bytes used. The likely cause is
+  metadata Apple systems leave on external volumes (for example `.Spotlight-V100`,
+  `.fseventsd`, `.Trashes`); a hidden-files listing from Windows is still to
+  be taken. If confirmed, PhotoTravelWorkflow and MobileFlow MUST treat those
+  entries as expected rather than as unknown files on a destination.
+- Get Info shows the volume's created and modified dates as the Unix epoch,
+  because exFAT stores no volume creation date.
