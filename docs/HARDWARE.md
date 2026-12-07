@@ -63,7 +63,8 @@ PhotoTravelWorkflow and MobileFlow can use them (README).
   labels survives the reformat (`WD Black SN850X` is 15, `External SanDisk 4TB`
   20, `WD My Passport 4TB` 18). Each drive MUST get a new label of 11 characters
   or fewer, chosen by Terry, and the three labels MUST differ. A label is a
-  name for people; it is not proof of which physical drive is attached.
+  name for people; it is not proof of which physical drive is attached. Terry
+  chose `OWC`, `SanDisk` and `MyPassport` on 2026-12-06 (Results table).
 - PhotoTravelWorkflow SHOULD run a dry run against the reformatted drives before
   the next trip. Its preflight reports a changed volume GUID, and the config then
   needs one edit per drive.
@@ -111,9 +112,9 @@ NOT be recorded here.
 
 | Device | Label (exFAT) | File system | Free space | Alone: seen | Alone: write/delete | Hub: seen | Hub port |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| OWC Express 1M2 + SN850X | — | — | — | — | — | — | — |
-| SanDisk Extreme Pro V2 4 TB | — | — | — | — | — | — | — |
-| WD My Passport SSD 4 TB | — | — | — | — | — | — | — |
+| OWC Express 1M2 + SN850X | `OWC` | — | — | — | — | — | — |
+| SanDisk Extreme Pro V2 4 TB | `SanDisk` | — | — | — | — | — | — |
+| WD My Passport SSD 4 TB | `MyPassport` | — | — | — | — | — | — |
 | Angelbird CFexpress reader | n/a | — | n/a | — | n/a | — | — |
 | UGreen SD reader | n/a | — | n/a | — | n/a | — | — |
 
