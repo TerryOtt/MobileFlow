@@ -6,7 +6,8 @@ section says otherwise, the facts were read on 2026-12-02. None of it has been
 checked from the iPad yet. Serial numbers are left out of this public repository
 on purpose.
 
-RFC 2119 keywords in the rules section, and the capitals are load-bearing.
+RFC 2119 keywords in the rules and checks sections, and the capitals are
+load-bearing.
 
 ## iPad
 
@@ -56,7 +57,13 @@ PhotoTravelWorkflow and MobileFlow can use them (README).
 - The travel SSDs MUST be formatted one at a time. Several formats running at
   once preceded a Windows storport bugcheck on 2026-12-02.
 - A travel SSD MUST NOT be formatted until the last trip's copies are confirmed
-  on the NAS and offsite.
+  on the NAS and offsite. Terry confirmed this for all three drives on
+  2026-12-06.
+- An exFAT volume label holds at most 11 characters, so none of the three NTFS
+  labels survives the reformat (`WD Black SN850X` is 15, `External SanDisk 4TB`
+  20, `WD My Passport 4TB` 18). Each drive MUST get a new label of 11 characters
+  or fewer, chosen by Terry, and the three labels MUST differ. A label is a
+  name for people; it is not proof of which physical drive is attached.
 - PhotoTravelWorkflow SHOULD run a dry run against the reformatted drives before
   the next trip. Its preflight reports a changed volume GUID, and the config then
   needs one edit per drive.
@@ -70,3 +77,44 @@ PhotoTravelWorkflow and MobileFlow can use them (README).
   NVMe.
 - Whether iPadOS 27.2.1 can create, write and delete files on each exFAT drive.
 - How the hub shares bandwidth and power when the iPad is the host.
+
+## Checks for card #0003
+
+Terry runs these on the rig; Bot records the results below. Serial numbers MUST
+NOT be recorded here.
+
+1. **Reformat on the XPS 15, one drive at a time.** For each drive: attach it
+   alone, confirm by model and size in Disk Management that the drive letter is
+   that drive, then quick-format it as exFAT with the default allocation unit
+   and its new label. The next drive MUST NOT be attached until the format
+   finishes. Record the label, file system, capacity and free space.
+2. **Prepare throwaway cards.** Take a spare 512 GB CFexpress and a spare SDXC
+   from the case, and shoot a few dozen R5 frames to both slots. These frames
+   MUST be fresh test shots, never the only copy of a photograph.
+3. **Each SSD alone, plugged straight into the iPad.** In Files: the drive
+   appears under its label; create a folder, copy a file into it, then delete
+   both. Record pass or fail and any error text.
+4. **All five devices through the hub at once.** Power the hub from its
+   adapter, connect the iPad to the hub's host port, then attach the Angelbird
+   CFexpress reader, the UGreen SD reader and the three SSDs. Take a screenshot
+   of the Files sidebar. Record which device is on which port, and the adapter.
+5. **Eject and reinsert.** In Files, eject the SD card and then reinsert it
+   without unplugging the reader. Record whether the UGreen reader comes back
+   (on Windows it drops off). Repeat with the Angelbird reader.
+6. **Read the cards.** On both cards, confirm Files shows
+   `DCIM/100CANON/_DOO####.CR3` and the frames shot in step 2.
+7. **If a device is missing in step 4,** retry it alone, straight into the
+   iPad, and record whether it appears there. That separates an iPadOS limit
+   from a hub limit.
+
+### Results
+
+| Device | Label (exFAT) | File system | Free space | Alone: seen | Alone: write/delete | Hub: seen | Hub port |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| OWC Express 1M2 + SN850X | — | — | — | — | — | — | — |
+| SanDisk Extreme Pro V2 4 TB | — | — | — | — | — | — | — |
+| WD My Passport SSD 4 TB | — | — | — | — | — | — | — |
+| Angelbird CFexpress reader | n/a | — | n/a | — | n/a | — | — |
+| UGreen SD reader | n/a | — | n/a | — | n/a | — | — |
+
+Hub power adapter: —. Eject and reinsert: —.
