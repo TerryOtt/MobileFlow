@@ -83,6 +83,8 @@ From the repository; the board is authoritative for each card's lane.
   taken.
 - **PhotoTravelWorkflow's read-back of `OWC` and `SanDisk`** after the
   reformat is still to be done (`docs/HARDWARE.md`, rules section).
+- **The backup readers** (ProGrade CFexpress, SanDisk and Lexar SD) have not
+  been tried in Files; only the primary readers were (`docs/HARDWARE.md`).
 - **For #0007: the probe does not fsync the run folder after a rename.** #0007
   MUST decide whether directory entries need their own flush.
 - **Rust reuse.** PhotoTravelWorkflow's algorithms (geotagging of CR3, GPX
@@ -104,3 +106,13 @@ From the repository; the board is authoritative for each card's lane.
   are labeled `EOS_DIGITAL`.
 - Retired on 2026-12-07: the risk that iPadOS hides PCIe-tunneled NVMe devices.
   The OWC enclosure and the Angelbird CFexpress reader both appear in Files.
+
+## When a new architect session starts
+
+1. It MUST read this file, AGENTS.md, README.md and `docs/HARDWARE.md`.
+2. It MUST confirm that `git status` is clean and equal to `origin/main`.
+3. It MUST read the board and compare it with `git log`. Where either differs
+   from this file, it MUST trust them and SHOULD correct this file.
+4. It MUST report to Terry and wait for his go-ahead before building any card.
+5. Only one architect session SHOULD work in the checkout at a time. Two
+   architects writing to the same folder overwrite each other's work.
