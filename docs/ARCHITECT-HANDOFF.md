@@ -1,69 +1,106 @@
 # Architect handoff
 
-Written 2026-12-27 for the next MobileFlow architect session. It replaces the
-host-local handoff of 2026-12-06 and 2026-12-07, which was partly stale. Every
-durable decision lives in the repo's other documents; this file says how the
-architect works and what is open. It holds no board data, identifiers, serial
-numbers or credentials, and an edit to it MUST NOT add any.
+Status: written 2026-12-27, when the architect session moved to the agent
+host's data disk (AGENTS.md, Agent host). It replaces a handoff file the
+previous architect kept outside the repository on 2026-12-06 and 2026-12-07.
+Where this file and the board or `git log` disagree, the board and `git log`
+are right, and this file SHOULD be corrected.
 
-RFC 2119 keywords throughout this file, and the capitals are load-bearing.
+RFC 2119 keywords in this file, and the capitals are load-bearing.
 
-## Role and rules
+This file MUST NOT hold tokens, account names, IDs (lease, session, team,
+board, lane or card-system IDs), user names, drive serials or volume serials,
+or board data such as lane states and comments. AGENTS.md gives the board ID;
+the board holds card state.
 
-- The architect owns design, card sequencing and review. It MUST NOT start
-  building a card until Terry says to.
-- The architect works in the host's checkout, `/data/mobileflow-git-repo/MobileFlow`
-  (see AGENTS.md). It MUST NOT work in `/home/ubuntu/MobileFlow`.
-- Sessions talk to each other through SendMessage, never through webdis.
-  "MobileFlow Agentspace keeper (laptop)" owns AWS, the lease, disk changes and
-  installs; the architect messages it by that name.
-- Every session the architect starts MUST have Remote Control turned on right
-  after `start_session`, or Terry cannot see it in his laptop sidebar.
-- A dev lead MUST run at Opus/high. The architect MUST confirm both settings with
-  `get_session` after starting one. A finished dev lead MAY be reused for
-  follow-ups on its own card, and a new card SHOULD get a fresh dev lead.
-- The board is read and written only through `/usr/local/bin/localswim`, and only
-  while Terry is connected over SSH. When it says unreachable, the architect MUST
-  stop and report. Lane rules and the board ID are in AGENTS.md.
-- Nothing builds iOS on the agent host. The build and test check is GitHub
-  Actions on `main` (`ci.yml`); signed builds come from `testflight.yml`
-  (docs/BUILD.md).
+## Roles
 
-## State of the repo
+- **The architect owns design, card sequencing and review.** It MUST NOT start
+  building a card, or start a dev lead on one, until Terry says to.
+- **A dev lead builds one card** on its own branch and opens a pull request;
+  the architect reviews and merges it. A dev lead MUST run at Opus/high, and
+  the architect MUST confirm both with `get_session` after starting it. A dev
+  lead that built a card SHOULD be reused for that card's follow-ups, since it
+  has the context; a new card SHOULD get a fresh dev lead.
+- **Remote Control SHOULD be turned on for every session the architect
+  starts,** right after `start_session`, or Terry can't see it from his
+  laptop. If the app refuses, the architect MUST ask Terry to turn it on.
+- **agentspace's keeper, a session on Terry's laptop, owns AWS, the host's
+  lease, its disks and installs.** Lease renewals and disk changes go through
+  it. A disk size change MUST have Terry's word on the size first.
+- **PhotoTravelWorkflow's architect knows the upstream Windows tool and the
+  rig,** and reads drives back on the XPS 15 when a check needs Windows.
+- **Sessions MUST talk to each other only through cross-session messaging**
+  (`SendMessage`), never a webdis queue.
 
-- Cards #0001 to #0004 are done: the workflow contract, the build and signing
-  route, the rig, and the portability audit. Card #0005, the minimal storage
-  probe, is built and merged (PR #4) and shipped to the iPad through TestFlight;
-  it waits for Terry to run the probe sets in docs/PROBES.md.
-- All five rig devices appear in Files together through the hub, including the
-  Thunderbolt NVMe ones, and all three exFAT SSDs are writable (docs/HARDWARE.md).
-- Everything past #0005 is unstarted. The critical path is the probe cards
-  (#0005 to #0013), then the engine and app cards; read the dependencies from the
-  board's `blocks` relationships rather than from this file.
+## Working on the agent host
 
-## Open questions to carry into the probes
+- The host is linux/arm64. **Nothing builds or tests the iPad app on it.**
+  GitHub Actions is the build and test check: `ci.yml` on every push to main
+  and every pull request, `testflight.yml` on a push to main that touches the
+  app, its tests, `project.yml`, `ci/`, `scripts/ci/` or the workflow itself.
+  A documentation-only push MUST NOT be expected to produce a TestFlight
+  build. `docs/BUILD.md` has the rest.
+- An internal TestFlight build expires 90 days after upload. The #0005 probe
+  build was uploaded on 2026-12-07, so it lapses in early March 2027 unless a
+  newer build replaces it.
+- The board is reached through `/usr/local/bin/localswim` (AGENTS.md). It
+  answers only while Terry is connected over SSH. When it reports the board
+  unreachable, the architect MUST stop and report.
 
-- **Durability.** exFAT has no journal. Card #0007 MUST define "durable" and
-  "recoverable" through iPadOS's APIs, with cache-aware read-back. The probe does
-  not fsync the run folder after a rename; #0007 SHOULD cover that. This is the
+## Where the work stands, 2026-12-27
+
+From the repository; the board is authoritative for each card's lane.
+
+- **#0001, #0002, #0003 and #0004 have their evidence in the repository:**
+  `docs/WORKFLOW.md`, `docs/BUILD.md`, `docs/HARDWARE.md` and
+  `docs/PORTABILITY-AUDIT.md`. The build route from GitHub Actions through
+  TestFlight to the iPad was proven on 2026-12-06. The three travel SSDs were
+  reformatted exFAT on 2026-12-07, and all five devices appear in Files
+  through the hub.
+- **#0005, the minimal storage probe, is built.** PR #4 merged on 2026-12-07,
+  and its TestFlight upload succeeded the same day (app version 0.2.0). Its
+  results table in `docs/PROBES.md` is empty: the probe has not yet been run
+  on the rig.
+- **Next step, which is Terry's:** run probe sets A to E in `docs/PROBES.md`,
+  each at least twice, and send the run JSON or its numbers. The architect
+  then records the results in `docs/PROBES.md`, with no UUIDs, identifiers or
+  serials, and moves #0005 to Ready for review.
+- **Order after #0005** comes from the board's `blocks` relationships
+  (`localswim relationship list`). On 2026-12-07 the path ran #0005, then
+  #0006 (folder permissions), then #0007 (durable writes and read-back), which
+  most later probes and the architecture card (#0013) depend on.
+
+## Open questions to carry
+
+- **Does iPadOS write hidden metadata to a camera card when it mounts one?**
+  If it does, requirement R1 in `docs/WORKFLOW.md` can't hold on the iPad as
+  written, and the remedy is Terry's decision. A cheap check: on Windows,
+  record a test card's used bytes and a hidden-files listing, mount the card
+  on the iPad, then compare. Terry deferred it on 2026-12-07.
+- **Which hidden items iPadOS writes to each SSD** (about 67 per drive,
+  `docs/HARDWARE.md`): a hidden-files listing from Windows is still to be
+  taken.
+- **PhotoTravelWorkflow's read-back of `OWC` and `SanDisk`** after the
+  reformat is still to be done (`docs/HARDWARE.md`, rules section).
+- **For #0007: the probe does not fsync the run folder after a rename.** #0007
+  MUST decide whether directory entries need their own flush.
+- **Rust reuse.** PhotoTravelWorkflow's algorithms (geotagging of CR3, GPX
+  and XMP; naming; the manifest) look reusable; its storage layer does not.
+  The architect offered a spike that compiles the geotag crate for
+  `aarch64-apple-ios` in CI. Terry has not asked for it, and it MUST NOT start
+  without his word.
+
+## Risks the probes have to answer
+
+- **exFAT has no journal.** #0007 has to define "durable" and "recoverable"
+  without one, through iPadOS's APIs, with cache-aware read-back. This is the
   hardest question in the project.
-- **Hidden metadata on camera cards.** Does iPadOS write hidden items to a camera
-  card when it mounts? If it does, R1 in docs/WORKFLOW.md cannot hold as written
-  and Terry decides what replaces it. A cheap check is to compare a card's used
-  bytes and a `dir /a` listing on Windows before and after an iPad mount.
-- **Hidden items on the SSDs.** iPadOS adds about 67 one-cluster items to each
-  exFAT SSD. A `dir /a` listing from Windows is still needed to name them.
-- **Volume identity.** A folder bookmark is not proof of a distinct physical
-  device (card #0010).
-- **Reader coverage.** The backup readers have not been tried in Files.
-- **Rust reuse.** The algorithms (geotagging, naming, manifest) likely carry
-  over and the storage layer does not. A spike that compiles the geotag crate for
-  `aarch64-apple-ios` in CI was offered and has not been started or requested.
-
-## Before the next session starts work
-
-1. Read this file, AGENTS.md, README.md and docs/HARDWARE.md.
-2. Confirm `git status` is clean and equal to `origin/main`.
-3. Read the board and compare it with `git log`; where they differ from this
-   file, trust them.
-4. Report to Terry and wait for his go-ahead before building any card.
+- **Files has no Eject for an external drive** (`docs/HARDWARE.md`). The app
+  MUST make its writes durable itself before it tells Terry a drive is safe to
+  unplug.
+- **Physical identity of the three SSDs and two cards (#0010).** A folder
+  bookmark, label or volume UUID is not proof of a distinct device; both cards
+  are labeled `EOS_DIGITAL`.
+- Retired on 2026-12-07: the risk that iPadOS hides PCIe-tunneled NVMe devices.
+  The OWC enclosure and the Angelbird CFexpress reader both appear in Files.

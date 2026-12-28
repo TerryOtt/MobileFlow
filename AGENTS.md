@@ -64,6 +64,8 @@ move that day.
 - **The disk stays and is paid for until it is removed**, while the host is
   stopped too. Removing it takes Terry's word and goes through agentspace's
   keeper.
+- **An architect session on the host SHOULD read
+  `docs/ARCHITECT-HANDOFF.md` at its start** and keep it current.
 
 ## localswim board
 
