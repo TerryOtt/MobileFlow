@@ -42,6 +42,29 @@ two trust levels. `ci.yml` is the unsigned check and MUST NOT read secrets.
 `testflight.yml` is the signed build, and it MUST run only on `main`, with
 signing material only from the `testflight` environment's secrets.
 
+## Agent host (agentspace)
+
+An agentspace linux/arm64 EC2 host runs the architect and dev lead sessions.
+Since 2026-12-27 the checkout lives on the host's data disk. Terry approved the
+move that day.
+
+- **The project folder on the host is `/data/mobileflow-git-repo/MobileFlow`.**
+  It MUST NOT be created or worked in at `/home/ubuntu/MobileFlow`. The folder
+  `/home/ubuntu/MobileFlow-old-2026-12-27` is the old checkout, set aside
+  read-only. Nothing in it is current, and it SHOULD be left alone until
+  agentspace's keeper removes it.
+- **A lease for this host MUST carry `--memory` and `--disk`.** Without
+  `--memory 16` a size `m` host gets half the memory it had, and without the
+  disk line the data disk is not attached:
+
+  ```powershell
+  agentspace lease create --project mobileflow --size m --memory 16 --disk mobileflow-git-repo:32,iops=3000,mbps=125 --wait
+  ```
+
+- **The disk stays and is paid for until it is removed**, while the host is
+  stopped too. Removing it takes Terry's word and goes through agentspace's
+  keeper.
+
 ## localswim board
 
 The authoritative project board is `MobileFlow` on Terry's shared localswim v2
