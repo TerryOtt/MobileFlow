@@ -58,12 +58,19 @@ move that day.
   disk line the data disk is not attached:
 
   ```powershell
-  agentspace lease create --project mobileflow --size m --memory 16 --disk mobileflow-git-repo:32,iops=3000,mbps=125 --wait
+  agentspace lease create --project mobileflow --size m --memory 16 --disk mobileflow-git-repo:32 --wait
   ```
+
+  Since agentspace v1.17 (installed 2026-12-28) a disk is given by name and
+  size alone, and a line that still carries `iops=` or `mbps=` is refused.
 
 - **The disk stays and is paid for until it is removed**, while the host is
   stopped too. Removing it takes Terry's word and goes through agentspace's
   keeper.
+- **A keeper and an architect MUST read agentspace's contract before a
+  lease** (`docs/using-agentspace.md#the-contract` in the agentspace repo).
+  agentspace gives compute and storage; protecting the data is this
+  project's job, and what is deleted there is gone.
 - **An architect session on the host SHOULD read
   `docs/ARCHITECT-HANDOFF.md` at its start** and keep it current.
 
