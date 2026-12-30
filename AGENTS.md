@@ -58,8 +58,13 @@ move that day.
   disk line the data disk is not attached:
 
   ```powershell
-  agentspace lease create --project mobileflow --size m --memory 16 --disk mobileflow-git-repo:32 --wait
+  agentspace lease create --project mobileflow --platform linux/arm64 --size m --memory 16 --disk mobileflow-git-repo:32 --wait
   ```
+
+  Since agentspace v1.20 a lease MUST name its platform and its size, and a
+  `create` that leaves either out makes no lease and exits 2. The command also
+  prints how it read the request on stderr before its JSON, so a script that
+  parses stderr MUST take the last line or pass `-q`.
 
   Since agentspace v1.17 (installed 2026-12-28) a disk is given by name and
   size alone, and a line that still carries `iops=` or `mbps=` is refused.
