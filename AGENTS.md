@@ -53,45 +53,56 @@ move that day.
   `/home/ubuntu/MobileFlow-old-2026-12-27` is the old checkout, set aside
   read-only. Nothing in it is current, and it SHOULD be left alone until
   agentspace's keeper removes it.
-- **A lease for this host MUST carry `--memory` and `--disk`.** Without
-  `--memory 16` a size `m` host gets half the memory it had, and without the
-  disk line the data disk is not attached:
+- **A lease for this host MUST name its host, platform and size, and carry
+  `--memory` and `--disk`.** Without `--memory 16` a size `m` host gets half the
+  memory it had, and without the disk line the data disk is not attached. A
+  misspelled host name buys a new, empty host; `create` says "is new" on stderr
+  when that happens:
 
   ```powershell
   agentspace lease create --project mobileflow --host architect --platform linux/arm64 --size m --memory 16 --disk mobileflow-git-repo:32 --wait
   ```
 
-  Since agentspace v1.23 a lease MUST name its host, and `architect` is this
-  project's Linux host. A misspelled name makes a new, empty host.
+  A disk is given by name and size alone (`iops=` and `mbps=` are refused).
+  `create` prints how it read the request on stderr before its JSON, so a
+  script that parses stderr MUST take the last line or pass `-q`. The caller
+  MUST check the JSON `state` and connect only at `ready`. The host is reached
+  at `mobileflow-architect.mobileflow.project.agentspace`.
 
-- **Every release of this host's lease MUST name the data disk it keeps.**
-  Once agentspace's v1.25 terms are on for the project, a release deletes each
-  data disk of the host that it does not name, and a lease that runs out
-  deletes them all. There is no way back, and the session records on that disk
-  exist nowhere else. Naming the disk is harmless before then:
+- **Since agentspace v1.25 the project's disk terms are the new ones** (Terry
+  confirmed them on 2027-01-01; `agentspace project show mobileflow` reports
+  `end_with_lease` true). **A release or an expired lease deletes every data
+  disk of the host that it does not name, and there is no undo.** The checkout
+  is on GitHub, but the Claude session records on that disk exist nowhere else.
+  - **Every release MUST name the disk, every time:**
 
-  ```powershell
-  agentspace lease release <id> --retain-data-dir mobileflow-git-repo
-  ```
+    ```powershell
+    agentspace lease release <id> --retain-data-dir mobileflow-git-repo
+    ```
 
-  A lease MUST be renewed before its `expires_at` or released with the disk
-  named. Listing ended leases takes `agentspace lease list --all`.
-
-  Since agentspace v1.20 a lease MUST name its platform and its size, and a
-  `create` that leaves either out makes no lease and exits 2. The command also
-  prints how it read the request on stderr before its JSON, so a script that
-  parses stderr MUST take the last line or pass `-q`.
-
-  Since agentspace v1.17 (installed 2026-12-28) a disk is given by name and
-  size alone, and a line that still carries `iops=` or `mbps=` is refused.
-
-- **The disk stays and is paid for until it is removed**, while the host is
-  stopped too. Removing it takes Terry's word and goes through agentspace's
-  keeper.
-- **A keeper and an architect MUST read agentspace's contract before a
-  lease** (`docs/using-agentspace.md#the-contract` in the agentspace repo).
-  agentspace gives compute and storage; protecting the data is this
-  project's job, and what is deleted there is gone.
+  - **The holder of a lease MUST renew it before `expires_at`, or release it
+    with the disk named.** Waiting for an answer does not stop the clock. An
+    hour without proof of life stops the host but its disk stays until
+    `expires_at`; a new lease on the same host keeps it.
+  - **A release that stops the calling host MUST carry `--yes`** and can end
+    the session. An agent on the host SHOULD ask for another host instead.
+  - **A long command during which no session writes MUST run under
+    `agentspace-touch -- <command>`.** An open ssh is no proof of life.
+  - **Ended leases show only with `agentspace lease list --all`.** After a lost
+    reply (exit 75) the operation may have run: check before retrying.
+  - **The project MUST push its code and SHOULD copy the session records off
+    the host as it works.** agentspace keeps no backup and recovers nothing.
+- **The disk is paid for until it is removed**, while the host is stopped too.
+  Removing it takes Terry's word and goes through agentspace's keeper.
+- **A session on the host MUST NOT run `agentspace-operator` or `aws`, sign in
+  to AWS, or read agentspace's state files.** It MUST NOT start or stop a host
+  except by lease commands. Host checks, failed connections, boot-disk growth
+  and managed changes go to agentspace's keeper by message, with project, host,
+  platform, need and reason, and no lease IDs or secrets.
+- **A keeper and an architect MUST run `agentspace guide` and read it whole
+  before asking for a machine, changing one, copying or deleting disk contents
+  or giving it back.** The same text is `docs/using-agentspace.md` in the
+  agentspace repo.
 - **An architect session on the host SHOULD read
   `docs/ARCHITECT-HANDOFF.md` at its start** and keep it current.
 
