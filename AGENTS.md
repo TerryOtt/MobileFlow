@@ -58,8 +58,24 @@ move that day.
   disk line the data disk is not attached:
 
   ```powershell
-  agentspace lease create --project mobileflow --platform linux/arm64 --size m --memory 16 --disk mobileflow-git-repo:32 --wait
+  agentspace lease create --project mobileflow --host architect --platform linux/arm64 --size m --memory 16 --disk mobileflow-git-repo:32 --wait
   ```
+
+  Since agentspace v1.23 a lease MUST name its host, and `architect` is this
+  project's Linux host. A misspelled name makes a new, empty host.
+
+- **Every release of this host's lease MUST name the data disk it keeps.**
+  Once agentspace's v1.25 terms are on for the project, a release deletes each
+  data disk of the host that it does not name, and a lease that runs out
+  deletes them all. There is no way back, and the session records on that disk
+  exist nowhere else. Naming the disk is harmless before then:
+
+  ```powershell
+  agentspace lease release <id> --retain-data-dir mobileflow-git-repo
+  ```
+
+  A lease MUST be renewed before its `expires_at` or released with the disk
+  named. Listing ended leases takes `agentspace lease list --all`.
 
   Since agentspace v1.20 a lease MUST name its platform and its size, and a
   `create` that leaves either out makes no lease and exits 2. The command also
